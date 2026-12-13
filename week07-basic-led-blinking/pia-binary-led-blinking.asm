@@ -13,26 +13,26 @@
 ; Tool    : <simulator / board you used>
 ; ============================================================
 
-	.code $0200
-	lda #00
-	sta $0403		; CRB bit 2 = 0: $0402 selects the DDR
-	lda #$FF
-	sta $0402		; DDRB = all outputs
-	lda #04
-	sta $0403		; CRB 2th bit = 1: $0402 selects the output register (ORB)
+		.code $0200
+		lda #00
+		sta $0403		; CRB bit 2 = 0: $0402 selects the DDR
+		lda #$FF
+		sta $0402		; DDRB = all outputs
+		lda #04
+		sta $0403		; CRB 2th bit = 1: $0402 selects the output register (ORB)
+	
+		lda #00
+		sta $0402		; start with all LEDs off
+count		inc $0402		; next binary value, wraps from $FF to $00
+		jsr wait
+		jmp count
 
-	lda #00
-	sta $0402		; start with all LEDs off
-count	inc $0402		; next binary value, wraps from $FF to $00
-	jsr wait
-	jmp count
-
-wait	ldx #$FF		; outer delay counter
-wait2	ldy #$01		; inner delay counter
-loop	dey
-	bne loop
-	dex
-	bne wait2
-	rts
-
-	end
+wait		ldx #$FF		; outer delay counter
+wait2		ldy #$01		; inner delay counter
+loop		dey
+		bne loop
+		dex
+		bne wait2
+		rts
+	
+		end
