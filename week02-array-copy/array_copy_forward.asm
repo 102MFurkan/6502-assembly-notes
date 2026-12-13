@@ -12,20 +12,20 @@
 ; Tool    : Visual 6502 simulator
 ; ============================================================
 
-	.data $0020
-	.byte 05, 10, 15, 20, 25, 30
+		.data $0020
+		.byte 05, 10, 15, 20, 25, 30
+	
+		.data $0040
+		.byte 0, 0, 0, 0, 0, 0
+	
+		.code $0200
+		LDX #00
 
-	.data $0040
-	.byte 0, 0, 0, 0, 0, 0
-
-	.code $0200
-	LDX #00
-
-loop	INX
-	LDA $20,X
-	STA $40,X
-	CPX $20
-	BNE loop
-	BRK
-
-	END
+loop		INX
+		LDA $20,X
+		STA $40,X
+		CPX $20
+		BNE loop
+		BRK
+	
+		END
