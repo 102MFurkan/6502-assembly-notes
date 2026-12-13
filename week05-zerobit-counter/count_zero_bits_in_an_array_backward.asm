@@ -15,28 +15,28 @@
 ; Tool    : Visual 6502 simulator
 ; ============================================================
 
-	.data $0020
-	.byte 05, %10100101, %11001000, %00100111, %01011010, %00010011
+		.data $0020
+		.byte 05, %10100101, %11001000, %00100111, %01011010, %00010011
+	
+		.code $0200
+		lda #00
+		sta $80		; clear the bit counter
+		ldx $20		; X = array size, outer loop counter
 
-	.code $0200
-	lda #00
-	sta $80		; clear the bit counter
-	ldx $20		; X = array size, outer loop counter
+outer		ldy #08	
+		lda $20,x
+inner		asl
+		bcs skip
+		inc $80
+skip		dey
+		bne inner
+		dex
+		bne outer
 
-outer	ldy #08	
-	lda $20,x
-inner	asl
-	bcs skip
-	inc $80
-skip	dey
-	bne inner
-	dex
-	bne outer
-
-	inc $20
-	ldx $20
-	lda $80
-	sta $20,x
-	brk
-
-	end
+		inc $20
+		ldx $20
+		lda $80
+		sta $20,x
+		brk
+	
+		end
