@@ -13,22 +13,22 @@
 ; Tool    : Visual 6502 simulator
 ; ============================================================
 
-	.data $0020
-	.byte 05, $A5, $20, $E8, $3C, $91
+		.data $0020
+		.byte 05, $A5, $20, $E8, $3C, $91
+	
+		.data $0040
+		.byte 0, 0		; $40 = non-negative count, $41 = negative count
+	
+		.code $0200
+		ldx $20			; X = array size, used as counter
 
-	.data $0040
-	.byte 0, 0		; $40 = non-negative count, $41 = negative count
+	loop	lda $20,x
+		bmi neg
+		inc $40
+		jmp next		; skip the negative counter
+neg		inc $41
+next		dex
+		bne loop
+		brk
 
-	.code $0200
-	ldx $20			; X = array size, used as counter
-
-loop	lda $20,x
-	bmi neg
-	inc $40
-	jmp next		; skip the negative counter
-neg	inc $41
-next	dex
-	bne loop
-	brk
-
-	end
+		end
