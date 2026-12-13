@@ -13,19 +13,19 @@
 ; Tool    : Visual 6502 simulator
 ; ============================================================
 
-	.data $0020
-	.byte 05, 10, 15, 20, 25, 30
+		.data $0020
+		.byte 05, 10, 15, 20, 25, 30
+	
+		.data $0040
+		.byte 0, 0, 0, 0, 0, 0
+	
+		.code $0200
+		LDX $20		; X = array size, used as counter
 
-	.data $0040
-	.byte 0, 0, 0, 0, 0, 0
-
-	.code $0200
-	LDX $20		; X = array size, used as counter
-
-loop	LDA $20,X
-	STA $40,X
-	DEX
-	BNE loop
-	BRK
-
-	END
+loop		LDA $20,X
+		STA $40,X
+		DEX
+		BNE loop
+		BRK
+	
+		END
