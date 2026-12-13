@@ -26,7 +26,7 @@ loop		lda $20,x
 			bmi neg
 			inc $40
 			jmp next		; skip the negative counter
-neg			inc $41
+neg		inc $41
 next		dex
 			bne loop
 			brk
