@@ -12,21 +12,21 @@
 ; Tool    : Visual 6502 simulator
 ; ============================================================
 
-	.data $0020
-	.byte 05, 10, 15, 20, 25, 30
+		.data $0020
+		.byte 05, 10, 15, 20, 25, 30
 	
-	.data $0040
-	.byte 0	;store sum here
+		.data $0040
+		.byte 0	;store sum here
 	
-	.code $0200
-	lda #00	;clr a register
-	ldx $20	;arr[0] is sizeof_arr
+		.code $0200
+		lda #00	;clr a register
+		ldx $20	;arr[0] is sizeof_arr
 	
-add	clc
-	adc $20,x
-	dex
-	bne add
-	sta $40
-	brk
+add		clc
+		adc $20,x
+		dex
+		bne add
+		sta $40
+		brk
 	
-	end
+		end
